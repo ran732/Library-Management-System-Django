@@ -1,82 +1,83 @@
-# Library-Management-System-Django
-A Simple Library Management System that helps in managing a library.
+# Library Management System (Django REST API + React)
 
-### Available Functionalities:
-Definition: CRUD(Create, Read, Update and Delete)
-1. Members Management (Allows CRUD operations on Library Members)
-2. Books Management (Allows CRUD operations on Books)
-3. Lending of Books to Members.
-4. Returning of Books by Members.
-5. Payment for Borrowing A Book/Books by Members
-6. Payments for fines on overdue books By Members.
+A full-stack Library Management System built with a modular **Django REST Framework** backend (`SQLite`) under `backend/` and a **React** frontend (`JavaScript`, `Bootstrap 5`, `CSS`, `HTML`) under `frontend/`.
 
-### To run the project locally, follow the following instructions:
-- Clone the repository
-  ```sql
-  git clone https://github.com/hellen-22/Library-Management-System-Django.git
-  ```
-- Navigate to the project directory.
-  ```sql
-  cd Library-Management-System-Django
-  ```
-- Create virtual environment and activate it:
-  ```sql
-  python3 -m venv venv or python -m venv venv
-  ```
-  Activate: On Windows
-  ```sql
-  venv\Scripts\activate
-  ```
-  On Mac
-  ```sql
-  source venv\bin\activate
-  ```
-- Install libraries from the requirements.txt file.
-  ```sql
-  pip install -r requirement.txt
-  ```
-- Edit the *.env.sample* file to add your environment variables.
-- Set up the database:
-  ```sql
-  python manage.py migrate
-  ```
-- Run the server:
-  ```sql
-  python manage.py runserver
-  ```
+## Features
 
-### Hosted version
-Hosted version of the project: https://library-wnd0.onrender.com/
+1. **Authentication (`users`)**: Librarian registration, token-based login, and logout.
+2. **Members Management (`members`)**: Create, search, view, edit, and delete library members, plus view overdue amount due.
+3. **Books Management (`books`)**: Create, search, view, edit, and delete books with automatic stock availability status.
+4. **Book Lending & Returns (`borrowing`)**: Lend one or multiple books to a member, track overdue books, and process returns with overdue fine payments.
+5. **Payments (`payments`)**: View, search, and remove borrowing fee and overdue fine transactions.
+6. **Dashboard & Choices (`library`)**: Library overview metrics, recently added books, and form dropdown choices.
 
-Use the following credentials:
-```sql
-Email: admin@gmail.com
-Password: Admin@LMS
+## Tech Stack
+
+- **Backend**: Python, Django 5.2, Django REST Framework, `django-cors-headers`, SQLite
+- **Frontend**: React, Vite, React Router, JavaScript (ES6+), Bootstrap 5, Bootstrap Icons, CSS, HTML
+
+## Project Structure
+
+```text
+Library-Management-System-Django/
+├── backend/
+│   ├── core/           # Django project settings and root URL routing (/api/, /admin/)
+│   ├── users/          # Custom Librarian user model & token auth API (/api/auth/)
+│   ├── members/        # Library members CRUD API (/api/members/)
+│   ├── books/          # Book catalog CRUD API (/api/books/)
+│   ├── borrowing/      # Book lending & return API (/api/borrowed-books/)
+│   ├── payments/       # Transactions & payment history API (/api/payments/)
+│   ├── library/        # Dashboard & choices API (/api/dashboard/, /api/choices/)
+│   ├── manage.py
+│   └── requirements.txt
+└── frontend/           # React + Bootstrap 5 single-page application
 ```
-Or register an account.
 
-### Screenshots
-Login and Register Pages.
-<img width="1440" alt="Screenshot 2024-02-15 at 11 57 31" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/5843a91c-c721-4a6d-bbbc-761c0ff6a713">
+## Local Setup
 
-<img width="1439" alt="Screenshot 2024-02-15 at 11 57 06" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/8ea7d534-8371-4e4c-afa1-1e62e4bd64f9">
+### 1. Backend (Django REST API)
 
-Dashboard.
-<img width="1426" alt="Screenshot 2024-02-15 at 12 05 50" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/db263fab-8589-474f-8b09-fb781fcd466c">
+Create and activate the virtual environment inside `backend/`:
 
-Members Pages.
-<img width="1440" alt="Screenshot 2024-02-15 at 12 07 04" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/ffb20c12-8a48-46a5-88a4-64744e40cd40">
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-<img width="1424" alt="Screenshot 2024-02-15 at 12 06 48" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/26abb84b-0a3f-4e27-872f-b9a58e36f597">
+On macOS/Linux:
 
-Books Pages.
-<img width="1424" alt="Screenshot 2024-02-15 at 12 09 15" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/7e18dd67-229f-4456-8278-f1252d66d387">
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-<img width="1423" alt="Screenshot 2024-02-15 at 12 08 49" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/74461a23-b1b9-4af8-a924-2d7312e4762f">
+Install Python dependencies, apply migrations, and start the Django API server:
 
-Other Pages.
-<img width="1439" alt="Screenshot 2024-02-15 at 12 16 03" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/99f3dfc9-4136-4187-aa51-933a97ef161e">
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
 
-<img width="1423" alt="Screenshot 2024-02-15 at 12 13 50" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/643579b1-7811-44c4-a07a-03b5196ccbe5">
+The API runs at `http://127.0.0.1:8000/api/`.
 
-<img width="1425" alt="Screenshot 2024-02-15 at 12 18 37" src="https://github.com/hellen-22/Library-Management-System-Django/assets/58620060/91cc7d5c-a15c-4755-ad1b-b112fd098420">
+### 2. Frontend (React + Bootstrap)
+
+In a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The React app runs at `http://127.0.0.1:5173` and proxies `/api` requests to `http://127.0.0.1:8000`.
+
+## Running Backend Tests
+
+```bash
+cd backend
+python manage.py test
+```
