@@ -1,4 +1,12 @@
-const API_BASE = "/api";
+function resolveApiBase() {
+  const raw = import.meta.env.VITE_API_URL?.trim();
+  if (!raw) return "/api";
+  const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  const trimmed = withScheme.replace(/\/+$/, "");
+  return trimmed.endsWith("/api") ? trimmed : `${trimmed}/api`;
+}
+
+const API_BASE = resolveApiBase();
 const TOKEN_KEY = "lms_auth_token";
 
 export function getStoredToken() {
